@@ -1,4 +1,5 @@
 import { generatedQuestions } from "./generated-questions.js";
+import { expertQuestions } from "./expert-questions.js";
 
 export const quizId = "trivial-general";
 
@@ -258,7 +259,7 @@ export const questions = [
 ];
 
 const knownPrompts = new Set(questions.map(question => question.question));
-questions.push(...generatedQuestions.filter(question => {
+questions.push(...[...generatedQuestions, ...expertQuestions].filter(question => {
     if (knownPrompts.has(question.question)) {
         return false;
     }

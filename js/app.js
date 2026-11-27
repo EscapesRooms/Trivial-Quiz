@@ -139,7 +139,11 @@ function startGame() {
     elements.playerName.setCustomValidity("");
     localStorage.setItem(STORAGE_NAME, playerName);
     state.playerName = playerName;
-    state.round = chooseBalancedRound(getAvailableQuestions(), Number(elements.questionCount.value));
+    state.round = chooseBalancedRound(
+        getAvailableQuestions(),
+        Number(elements.questionCount.value),
+        { preferExpert: elements.difficulty.value === "hard" }
+    );
     state.currentIndex = 0;
     state.score = 0;
     state.correctAnswers = 0;

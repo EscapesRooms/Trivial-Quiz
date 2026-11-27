@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { categories, questions } from "../js/questions.js";
+import { chooseBalancedRound } from "../js/round.js";
 
 test("the bank contains at least 500 unique questions", () => {
     assert.ok(questions.length >= 500, `Expected at least 500 questions, received ${questions.length}`);
@@ -55,4 +56,30 @@ test("every category offers questions in all three difficulties", () => {
             );
         }
     }
+});
+
+test("the difficult mode includes advanced questions in every category", () => {
+    for (const category of categories) {
+        assert.ok(
+            questions.some(question =>
+                question.category === category.id
+                && question.difficulty === "hard"
+                && question.tier === "expert"
+            ),
+            `No advanced question in ${category.name}`
+        );
+    }
+});
+
+test("difficult games prioritize advanced questions while preserving category balance", () => {
+    const difficultQuestions = questions.filter(question => question.difficulty === "hard");
+    const round = chooseBalancedRound(difficultQuestions, 18, { preferExpert: true });
+
+    assert.equal(round.length, 18);
+    assert.ok(round.filter(question => question.tier === "expert").length >= 9);
+    const categoryCounts = [...round.reduce((counts, question) => {
+        counts.set(question.category, (counts.get(question.category) || 0) + 1);
+        return counts;
+    }, new Map()).values()];
+    assert.ok(Math.max(...categoryCounts) - Math.min(...categoryCounts) <= 1);
 });

@@ -13,13 +13,18 @@ function shuffle(items) {
     return shuffled;
 }
 
-export function chooseBalancedRound(available, count) {
+export function chooseBalancedRound(available, count, { preferExpert = false } = {}) {
     const byCategory = new Map();
     for (const question of shuffle(available)) {
         if (!byCategory.has(question.category)) {
             byCategory.set(question.category, []);
         }
-        byCategory.get(question.category).push(question);
+        const categoryQuestions = byCategory.get(question.category);
+        if (preferExpert && question.tier !== "expert") {
+            categoryQuestions.unshift(question);
+        } else {
+            categoryQuestions.push(question);
+        }
     }
 
     const categoryIds = shuffle([...byCategory.keys()]);

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check js/app.js && node --check js/firebase.js && node --check js/questions.js && node --check js/generated-questions.js && node --check js/round.js",
+    "check": "node --check js/app.js && node --check js/firebase.js && node --check js/questions.js && node --check js/generated-questions.js && node --check js/expert-questions.js && node --check js/round.js",
     "test": "node --test"
   }
 }

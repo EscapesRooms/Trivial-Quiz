@@ -16,6 +16,7 @@ Después abre la dirección local indicada por el servidor. No abras `index.html
 
 - El banco contiene más de 700 preguntas en nueve categorías, con temas que abarcan desde historia antigua hasta ciencia, deporte y tecnología actual.
 - Se puede elegir una o varias categorías y dificultad fácil, media, difícil o mezclada.
+- El modo difícil incorpora preguntas avanzadas adicionales y las prioriza, sin eliminar las preguntas difíciles que ya existían.
 - Cada partida selecciona preguntas al azar sin repetir datos y reparte los turnos de forma equilibrada entre las categorías escogidas.
 - Cada acierto suma 10 puntos; las partidas ofrecen 10, 20, 30 o 50 preguntas, según las preguntas disponibles.
 - La clasificación conserva la mejor puntuación de cada jugador en la colección raíz `Trivial-Quiz`.
