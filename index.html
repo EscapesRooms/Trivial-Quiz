@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Un quiz de cultura general con preguntas aleatorias, categorías y dificultades para todos.">
+    <title>Trivial Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="./" aria-label="Trivial Quiz, inicio">
+                <span class="brand-mark" aria-hidden="true">T</span>
+                <span>TRIVIAL<span class="brand-accent">QUIZ</span></span>
+            </a>
+            <span class="topbar-note">Un poco de todo. Mucho de aprender.</span>
+        </header>
+
+        <section id="setupScreen" class="screen setup-screen">
+            <div class="hero">
+                <p class="eyebrow">¿Cuánto sabes?</p>
+                <h1>Tu próxima respuesta<br><span>puede sorprenderte.</span></h1>
+                <p class="hero-copy">Elige tus temas, prepara la mente y demuestra lo que sabes en una partida de cultura general.</p>
+            </div>
+
+            <div class="setup-card">
+                <label class="field-label" for="playerName">Tu nombre</label>
+                <input id="playerName" class="name-input" type="text" maxlength="40" autocomplete="nickname" placeholder="¿Cómo te llamas?" required>
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Personaliza la partida</p>
+                        <h2>Elige tus categorías</h2>
+                    </div>
+                    <button id="toggleCategories" class="text-button" type="button">Quitar todas</button>
+                </div>
+                <div id="categoryList" class="category-list" aria-label="Categorías"></div>
+
+                <div class="options-row">
+                    <div class="option-field">
+                        <label class="field-label" for="difficulty">Dificultad</label>
+                        <select id="difficulty" class="select-input">
+                            <option value="all">Mezclada</option>
+                            <option value="easy">Fácil</option>
+                            <option value="medium">Media</option>
+                            <option value="hard">Difícil</option>
+                        </select>
+                    </div>
+                    <div class="option-field">
+                        <label class="field-label" for="questionCount">Preguntas</label>
+                        <select id="questionCount" class="select-input"></select>
+                    </div>
+                </div>
+                <p id="questionAvailability" class="availability" aria-live="polite"></p>
+                <button id="startButton" class="primary-button" type="button">Empezar partida <span aria-hidden="true">→</span></button>
+                <p class="fine-print">10 puntos por acierto · Sin límite de tiempo · Las preguntas no se repiten</p>
+            </div>
+        </section>
+
+        <section id="gameScreen" class="screen game-screen" hidden>
+            <div class="game-header">
+                <button id="quitButton" class="text-button" type="button">← Salir</button>
+                <div class="game-player"><span class="player-dot"></span><span id="gamePlayerName"></span></div>
+            </div>
+            <div class="progress-info">
+                <span id="questionProgress"></span>
+                <span id="scoreProgress"></span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Progreso de la partida" aria-valuemin="0" aria-valuemax="100">
+                <span id="progressBar"></span>
+            </div>
+            <article class="question-card">
+                <div class="question-meta">
+                    <span id="questionCategory" class="category-tag"></span>
+                    <span id="questionDifficulty" class="difficulty-tag"></span>
+                </div>
+                <h1 id="questionText"></h1>
+                <div id="answerList" class="answer-list"></div>
+                <div id="answerFeedback" class="answer-feedback" aria-live="polite" hidden>
+                    <p id="feedbackTitle" class="feedback-title"></p>
+                    <p id="feedbackExplanation" class="feedback-explanation"></p>
+                </div>
+                <button id="nextButton" class="primary-button next-button" type="button" hidden>Continuar <span aria-hidden="true">→</span></button>
+            </article>
+        </section>
+
+        <section id="resultsScreen" class="screen results-screen" hidden>
+            <div class="results-hero">
+                <p class="eyebrow">Partida terminada</p>
+                <h1 id="resultTitle">¡Bien jugado!</h1>
+                <p id="resultSubtitle" class="hero-copy"></p>
+                <div class="score-badge"><strong id="finalScore">0</strong><span>puntos</span></div>
+                <p id="resultAccuracy" class="result-accuracy"></p>
+            </div>
+            <div class="ranking-card">
+                <div class="ranking-heading">
+                    <div>
+                        <p class="eyebrow">Los mejores del Trivial</p>
+                        <h2>Clasificación</h2>
+                    </div>
+                    <button id="refreshRanking" class="refresh-button" type="button" aria-label="Actualizar clasificación">↻</button>
+                </div>
+                <p id="rankingStatus" class="ranking-status" aria-live="polite">Guardando tu puntuación…</p>
+                <ol id="rankingList" class="ranking-list"></ol>
+            </div>
+            <button id="playAgainButton" class="primary-button play-again-button" type="button">Jugar otra vez <span aria-hidden="true">→</span></button>
+        </section>
+
+        <footer class="footer"><span>TRIVIAL QUIZ</span><span>Aprender también es jugar.</span></footer>
+    </main>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

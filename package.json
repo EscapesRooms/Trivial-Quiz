@@ -1,0 +1,10 @@
+{
+  "name": "trivial-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check js/app.js && node --check js/firebase.js && node --check js/questions.js && node --check js/generated-questions.js && node --check js/round.js",
+    "test": "node --test"
+  }
+}
