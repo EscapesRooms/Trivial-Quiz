@@ -1,4 +1,4 @@
-import { categories, questions, quizId } from "./questions.js";
+import { categories, questions } from "./questions.js";
 import { getRanking, saveScore } from "./firebase.js";
 import { chooseBalancedRound } from "./round.js";
 
@@ -226,7 +226,7 @@ async function finishGame() {
     elements.rankingStatus.textContent = "Guardando tu puntuación…";
 
     try {
-        state.playerId = await saveScore(quizId, state.playerName, state.score);
+        state.playerId = await saveScore(state.playerName, state.score);
         await refreshRanking();
     } catch (error) {
         console.error("No se pudo guardar o cargar el ranking del Trivial:", error);
@@ -250,7 +250,7 @@ async function refreshRanking() {
     elements.rankingList.replaceChildren();
 
     try {
-        const ranking = await getRanking(quizId);
+        const ranking = await getRanking();
         if (!ranking.length) {
             elements.rankingStatus.textContent = "Aún no hay puntuaciones. ¡Sé el primero!";
             return;

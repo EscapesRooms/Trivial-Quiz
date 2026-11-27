@@ -33,9 +33,9 @@ export async function getPlayerId() {
     return credential.user.uid;
 }
 
-export async function saveScore(quizId, playerName, score) {
+export async function saveScore(playerName, score) {
     const playerId = await getPlayerId();
-    const playerRef = doc(db, "quiz", quizId, "players", playerId);
+    const playerRef = doc(db, "Trivial-Quiz", playerId);
     const previousScore = await getDoc(playerRef);
     const bestScore = previousScore.exists()
         ? Math.max(score, previousScore.data().score)
@@ -52,9 +52,9 @@ export async function saveScore(quizId, playerName, score) {
     return playerId;
 }
 
-export async function getRanking(quizId) {
+export async function getRanking() {
     await getPlayerId();
-    const players = collection(db, "quiz", quizId, "players");
+    const players = collection(db, "Trivial-Quiz");
     const rankingQuery = query(players, orderBy("score", "desc"));
     const snapshot = await getDocs(rankingQuery);
 
