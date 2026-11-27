@@ -1,6 +1,6 @@
 import { categories, questions } from "./questions.js";
 import { firebaseProjectId, getRanking, saveScore } from "./firebase.js";
-import { chooseBalancedRound } from "./round.js";
+import { chooseBalancedRound, getAvailableRoundSizes } from "./round.js";
 
 const STORAGE_NAME = "trivialQuizPlayerName";
 const DIFFICULTY_NAMES = { easy: "Fácil", medium: "Media", hard: "Difícil" };
@@ -88,32 +88,29 @@ function getAvailableQuestions() {
 
 function updateAvailability() {
     const availableCount = getAvailableQuestions().length;
-    const countChoices = [5, 10].filter(count => count <= availableCount);
-
-    if (availableCount > 0 && !countChoices.includes(availableCount)) {
-        countChoices.push(availableCount);
-    }
-
+    const countChoices = getAvailableRoundSizes(availableCount);
     const currentCount = Number(elements.questionCount.value);
     elements.questionCount.replaceChildren();
 
     for (const count of countChoices) {
         const option = document.createElement("option");
         option.value = String(count);
-        option.textContent = count === availableCount && count < 5
-            ? `Partida rápida · ${count}`
-            : `${count} preguntas`;
+        option.textContent = `${count} preguntas`;
         elements.questionCount.append(option);
     }
 
     if (countChoices.length) {
-        elements.questionCount.value = String(countChoices.includes(currentCount) ? currentCount : countChoices[countChoices.length - 1]);
+        elements.questionCount.value = String(
+            countChoices.includes(currentCount) ? currentCount : countChoices[0]
+        );
     }
 
-    elements.startButton.disabled = availableCount === 0;
+    elements.startButton.disabled = countChoices.length === 0;
     elements.questionCount.disabled = countChoices.length === 0;
     elements.questionAvailability.textContent = availableCount
-        ? `${availableCount} preguntas disponibles para esta selección.`
+        ? countChoices.length
+            ? `${availableCount} preguntas disponibles para esta selección.`
+            : `Solo hay ${availableCount} preguntas. Elige más categorías o una dificultad distinta para jugar al menos 10.`
         : "No hay preguntas para esta combinación. Prueba otras categorías o dificultad.";
 
     const allSelected = getSelectedCategories().length === categories.length;

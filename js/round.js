@@ -1,3 +1,9 @@
+export const ROUND_SIZES = [10, 20, 30, 50];
+
+export function getAvailableRoundSizes(availableQuestionCount) {
+    return ROUND_SIZES.filter(size => size <= availableQuestionCount);
+}
+
 function shuffle(items) {
     const shuffled = [...items];
     for (let index = shuffled.length - 1; index > 0; index--) {

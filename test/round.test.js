@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chooseBalancedRound } from "../js/round.js";
+import { chooseBalancedRound, getAvailableRoundSizes, ROUND_SIZES } from "../js/round.js";
+
+test("available round sizes are limited to 10, 20, 30, and 50 questions", () => {
+    assert.deepEqual(ROUND_SIZES, [10, 20, 30, 50]);
+    assert.deepEqual(getAvailableRoundSizes(8), []);
+    assert.deepEqual(getAvailableRoundSizes(19), [10]);
+    assert.deepEqual(getAvailableRoundSizes(49), [10, 20, 30]);
+    assert.deepEqual(getAvailableRoundSizes(50), [10, 20, 30, 50]);
+});
 
 test("rounds distribute questions evenly across selected categories", () => {
     const questions = ["geography", "history", "science"].flatMap(category =>
