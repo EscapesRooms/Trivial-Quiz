@@ -22,6 +22,29 @@ test("every question has a valid category, difficulty, and four distinct answers
     }
 });
 
+test("the correct answer is not repeated verbatim in its question", () => {
+    for (const question of questions) {
+        const correctAnswer = question.answers[question.correct]
+            .trim()
+            .replace(/^(el|la|los|las|un|una)\s+/i, "")
+            .toLocaleLowerCase("es");
+        const prompt = question.question.toLocaleLowerCase("es");
+        assert.ok(
+            !prompt.includes(correctAnswer),
+            `Correct answer is revealed in question ${question.id}: "${question.question}" -> "${question.answers[question.correct]}"`
+        );
+    }
+});
+
+test("sports questions ask for the sport when the competition is in the prompt", () => {
+    const tableTennisQuestion = questions.find(question =>
+        question.question === "¿En qué deporte se disputa el Singapore Smash?"
+    );
+
+    assert.ok(tableTennisQuestion, "Expected the table tennis competition question");
+    assert.equal(tableTennisQuestion.answers[tableTennisQuestion.correct], "tenis de mesa");
+});
+
 test("every category offers questions in all three difficulties", () => {
     for (const category of categories) {
         const categoryQuestions = questions.filter(question => question.category === category.id);

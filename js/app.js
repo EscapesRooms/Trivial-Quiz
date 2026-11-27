@@ -1,5 +1,5 @@
 import { categories, questions } from "./questions.js";
-import { getRanking, saveScore } from "./firebase.js";
+import { firebaseProjectId, getRanking, saveScore } from "./firebase.js";
 import { chooseBalancedRound } from "./round.js";
 
 const STORAGE_NAME = "trivialQuizPlayerName";
@@ -36,6 +36,7 @@ const elements = {
     resultAccuracy: document.getElementById("resultAccuracy"),
     rankingStatus: document.getElementById("rankingStatus"),
     rankingList: document.getElementById("rankingList"),
+    retrySaveButton: document.getElementById("retrySaveButton"),
     refreshRanking: document.getElementById("refreshRanking"),
     playAgainButton: document.getElementById("playAgainButton")
 };
@@ -224,24 +225,45 @@ async function finishGame() {
     elements.resultAccuracy.textContent = `${state.correctAnswers} de ${total} respuestas correctas · ${percent}% de acierto`;
     elements.rankingList.replaceChildren();
     elements.rankingStatus.textContent = "Guardando tu puntuación…";
+    elements.retrySaveButton.hidden = true;
 
+    await saveFinalScore();
+}
+
+async function saveFinalScore() {
+    elements.retrySaveButton.disabled = true;
+    elements.rankingStatus.textContent = "Guardando tu puntuación…";
     try {
         state.playerId = await saveScore(state.playerName, state.score);
+        elements.retrySaveButton.hidden = true;
         await refreshRanking();
     } catch (error) {
-        console.error("No se pudo guardar o cargar el ranking del Trivial:", error);
+        console.error("No se pudo guardar la puntuación del Trivial:", {
+            projectId: firebaseProjectId,
+            collection: "Trivial-Quiz",
+            error
+        });
         elements.rankingStatus.textContent = getRankingErrorMessage(error);
+        elements.retrySaveButton.hidden = false;
+    } finally {
+        elements.retrySaveButton.disabled = false;
     }
 }
 
 function getRankingErrorMessage(error) {
+    if (error.code === "auth/unauthorized-domain") {
+        return "Firebase no autoriza este dominio. Añádelo en Authentication > Settings > Authorized domains.";
+    }
     if (error.code === "auth/operation-not-allowed") {
         return "El ranking no está disponible: activa el inicio de sesión anónimo en Firebase.";
     }
     if (error.code === "permission-denied" || error.code === "firestore/permission-denied") {
-        return "Firestore ha rechazado el ranking. Revisa las reglas del proyecto Firebase.";
+        return `Firestore ha rechazado la escritura en ${firebaseProjectId}/Trivial-Quiz. Publica las reglas actualizadas y vuelve a intentarlo.`;
     }
-    return `No se pudo guardar o cargar el ranking (${error.code || "error de conexión"}). Puedes volver a intentarlo.`;
+    if (error.code === "unavailable" || error.code === "network-request-failed") {
+        return "No se pudo conectar con Firebase. Comprueba tu conexión e inténtalo de nuevo.";
+    }
+    return `No se pudo guardar la puntuación en ${firebaseProjectId}/Trivial-Quiz (${error.code || error.message || "error de conexión"}).`;
 }
 
 async function refreshRanking() {
@@ -300,6 +322,7 @@ elements.nextButton.addEventListener("click", () => {
     renderQuestion();
 });
 elements.refreshRanking.addEventListener("click", refreshRanking);
+elements.retrySaveButton.addEventListener("click", saveFinalScore);
 elements.playAgainButton.addEventListener("click", () => showScreen("setup"));
 
 renderCategories();

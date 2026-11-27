@@ -110,6 +110,8 @@ h1, h2, p { margin-top: 0; }
 .refresh-button { width: 35px; height: 35px; border: 1px solid var(--line); border-radius: 10px; font-size: 21px; }
 .refresh-button:hover { border-color: var(--mint); }
 .ranking-status { margin: 13px 0 0; color: var(--muted); font-size: 11px; }
+.retry-save-button { margin-top: 10px; padding: 0; }
+.retry-save-button:disabled { cursor: wait; opacity: .6; }
 .ranking-list { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
 .ranking-row { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; min-height: 39px; padding: 0 10px; border-radius: 8px; background: #141925; font-size: 12px; }
 .ranking-row.is-current { outline: 1px solid rgba(131,240,193,.4); background: rgba(131,240,193,.07); }

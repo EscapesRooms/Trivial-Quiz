@@ -1,8 +1,10 @@
 const banks = [
     {
         category: "geography",
+        leftAnswer: "right",
+        rightAnswer: "left",
         leftPrompt: country => `¿Cuál es la capital de ${country}?`,
-        rightPrompt: capital => `¿Qué país tiene por capital ${capital}?`,
+        rightPrompt: (country, capital) => `¿Qué país tiene por capital ${capital}?`,
         explanation: (country, capital) => `La capital de ${country} es ${capital}.`,
         facts: `
 Afganistán|Kabul
@@ -102,8 +104,10 @@ Vietnam|Hanói
     },
     {
         category: "history",
+        leftAnswer: "right",
+        rightAnswer: "left",
         leftPrompt: event => `¿En qué año ocurrió ${event}?`,
-        rightPrompt: year => `¿Qué acontecimiento histórico se asocia con el año ${year}?`,
+        rightPrompt: (event, year) => `¿Qué acontecimiento histórico se asocia con el año ${year}?`,
         explanation: (event, year) => `${event} ocurrió en ${year}.`,
         facts: `
 Caída del Imperio romano de Occidente|476
@@ -156,8 +160,10 @@ Celebración de los Juegos Olímpicos de verano en París|2024
     },
     {
         category: "science",
+        leftAnswer: "right",
+        rightAnswer: "left",
         leftPrompt: element => `¿Cuál es el símbolo químico del ${element}?`,
-        rightPrompt: symbol => `¿Qué elemento químico representa el símbolo ${symbol}?`,
+        rightPrompt: (element, symbol) => `¿Qué elemento químico representa el símbolo ${symbol}?`,
         explanation: (element, symbol) => `El símbolo químico del ${element} es ${symbol}.`,
         facts: `
 hidrógeno|H
@@ -240,8 +246,10 @@ plomo|Pb
     },
     {
         category: "nature",
+        leftAnswer: "left",
+        rightAnswer: "right",
         leftPrompt: (animal, trait) => `¿Qué animal se caracteriza por ${trait}?`,
-        rightPrompt: animal => `¿Qué rasgo o adaptación se asocia con ${animal}?`,
+        rightPrompt: (animal, trait) => `¿Qué rasgo o adaptación se asocia con ${animal}?`,
         explanation: (animal, trait) => `${animal} se caracteriza por ${trait}.`,
         facts: `
 el camello|almacenar grasa en sus jorobas
@@ -278,8 +286,10 @@ el salmón|migrar desde el mar hacia ríos para reproducirse
     },
     {
         category: "arts",
+        leftAnswer: "right",
+        rightAnswer: "left",
         leftPrompt: (work, creator, verb) => `¿Quién ${verb} «${work}»?`,
-        rightPrompt: (creator, work, verb) => `¿Cuál de estas obras ${verb} ${creator}?`,
+        rightPrompt: (work, creator, verb) => `¿Cuál de estas obras ${verb} ${creator}?`,
         explanation: (work, creator) => `«${work}» es una obra de ${creator}.`,
         facts: `
 La Odisea|Homero|escribió
@@ -316,6 +326,8 @@ La gran ola de Kanagawa|Katsushika Hokusai|diseñó
     },
     {
         category: "sports",
+        leftAnswer: "left",
+        rightAnswer: "right",
         leftPrompt: (sport, event) => `¿En qué deporte se disputa ${event}?`,
         rightPrompt: (sport, event) => `¿Cuál de estas competiciones destacadas se disputa en ${sport}?`,
         explanation: (sport, event) => `${event} es una competición de ${sport}.`,
@@ -340,7 +352,7 @@ surf|el Billabong Pipe Masters
 balonmano|la Liga de Campeones de la EHF
 fútbol|la Copa Libertadores
 beisbol|la Serie Mundial
-tenis de mesa|el Campeonato Mundial de Tenis de Mesa
+tenis de mesa|el Singapore Smash
 esgrima|el Campeonato Mundial de Esgrima
 remo|la Regata Oxford-Cambridge
 equitación|el concurso de salto de Hickstead
@@ -349,8 +361,10 @@ lucha sumo|el torneo de Tokio
     },
     {
         category: "entertainment",
+        leftAnswer: "right",
+        rightAnswer: "left",
         leftPrompt: (film, director) => `¿Quién dirigió la película «${film}»?`,
-        rightPrompt: (director, film) => `¿Cuál de estas películas dirigió ${director}?`,
+        rightPrompt: (film, director) => `¿Cuál de estas películas dirigió ${director}?`,
         explanation: (film, director) => `«${film}» fue dirigida por ${director}.`,
         facts: `
 Ciudadano Kane|Orson Welles
@@ -382,6 +396,8 @@ La La Land|Damien Chazelle
     },
     {
         category: "culture",
+        leftAnswer: "right",
+        rightAnswer: "left",
         leftPrompt: (country, currency) => `¿Cuál es la moneda oficial de ${country}?`,
         rightPrompt: (country, currency) => `¿Qué país tiene como moneda oficial propia ${currency}?`,
         explanation: (country, currency) => `La moneda oficial de ${country} es ${currency}.`,
@@ -420,8 +436,10 @@ Sudáfrica|el rand
     },
     {
         category: "technology",
+        leftAnswer: "right",
+        rightAnswer: "left",
         leftPrompt: abbreviation => `¿Qué significan las siglas «${abbreviation}»?`,
-        rightPrompt: expansion => `¿Qué siglas corresponden a «${expansion}»?`,
+        rightPrompt: (abbreviation, expansion) => `¿Qué siglas corresponden a «${expansion}»?`,
         explanation: (abbreviation, expansion) => `«${abbreviation}» significa ${expansion}.`,
         facts: `
 HTML|HyperText Markup Language
@@ -493,8 +511,12 @@ export const generatedQuestions = banks.flatMap(bank => {
     return facts.flatMap((fact, index) => {
         const [left, right, detail] = fact;
         const difficulty = difficulties[index % difficulties.length];
-        const leftOptionSet = shuffledOptions(right, rightAnswers);
-        const rightOptionSet = shuffledOptions(left, leftAnswers);
+        const leftCorrect = bank.leftAnswer === "left" ? left : right;
+        const leftOptions = bank.leftAnswer === "left" ? leftAnswers : rightAnswers;
+        const rightCorrect = bank.rightAnswer === "left" ? left : right;
+        const rightOptions = bank.rightAnswer === "left" ? leftAnswers : rightAnswers;
+        const leftOptionSet = shuffledOptions(leftCorrect, leftOptions);
+        const rightOptionSet = shuffledOptions(rightCorrect, rightOptions);
         const firstExplanation = bank.explanation(left, right);
 
         return [
@@ -517,5 +539,12 @@ export const generatedQuestions = banks.flatMap(bank => {
                 explanation: firstExplanation
             }
         ];
+    }).filter(question => {
+        const correctAnswer = question.answers[question.correct]
+            .trim()
+            .replace(/^(el|la|los|las|un|una)\s+/i, "")
+            .toLocaleLowerCase("es");
+
+        return !question.question.toLocaleLowerCase("es").includes(correctAnswer);
     });
 });

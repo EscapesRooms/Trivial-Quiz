@@ -14,7 +14,7 @@ Después abre la dirección local indicada por el servidor. No abras `index.html
 
 ## Cómo funciona
 
-- El banco contiene más de 800 preguntas en nueve categorías, con temas que abarcan desde historia antigua hasta ciencia, deporte y tecnología actual.
+- El banco contiene más de 700 preguntas en nueve categorías, con temas que abarcan desde historia antigua hasta ciencia, deporte y tecnología actual.
 - Se puede elegir una o varias categorías y dificultad fácil, media, difícil o mezclada.
 - Cada partida selecciona preguntas al azar sin repetir datos y reparte los turnos de forma equilibrada entre las categorías escogidas.
 - Cada acierto suma 10 puntos; las partidas ofrecen entre 1 y 10 preguntas, según las preguntas disponibles.
@@ -28,7 +28,7 @@ El Trivial reutiliza el proyecto Firebase actual, pero guarda y consulta sus pun
 
 Las reglas de Firestore incluyen acceso autenticado de lectura del ranking y escritura solo en el documento propio del jugador, con puntuación máxima de 100. Se han añadido a los archivos compartidos de reglas en `Quiz`, `Template` y los juegos para mantenerlos sincronizados. Las reglas se aplican al proyecto Firebase entero; publica el juego junto a las reglas completas usando `firebase deploy --only firestore:rules` desde `Quiz`.
 
-La autenticación anónima debe estar activada en Firebase Console > Authentication > Sign-in method. Firestore crea la colección raíz al guardar la primera puntuación; para verla, termina una partida y actualiza la consola de Firestore.
+La autenticación anónima debe estar activada en Firebase Console > Authentication > Sign-in method. Firestore crea la colección raíz al guardar la primera puntuación; para verla, termina una partida y actualiza la consola de Firestore. El código de la web también debe estar publicado: si juegas en GitHub Pages, sube los últimos cambios del repositorio independiente y recarga la página con Ctrl+F5. La pantalla de resultados permite reintentar el guardado y muestra el proyecto, la colección y el tipo de error.
 
 ## Publicar como repositorio independiente en GitHub
 

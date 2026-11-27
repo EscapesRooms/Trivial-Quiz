@@ -20,6 +20,8 @@ const firebaseConfig = {
     appId: "1:834996635016:web:c48a60c6643d27bb6c263d"
 };
 
+export const firebaseProjectId = firebaseConfig.projectId;
+
 const app = initializeApp(firebaseConfig, "trivial-quiz");
 const auth = getAuth(app);
 const db = getFirestore(app);
